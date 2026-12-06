@@ -54,6 +54,8 @@ Four cases failed. “Sundays” did not match the singular “Sunday” in the 
 
 These are observed outputs from the deterministic **web FAQ**, not a live `grok-4.7` agent run. The repository has SDK-agent smoke and refusal evals, but those model evals were not run for this check set.These results are not model-agent performance.
 
+### Project Interface
+
 
 <img width="1097" height="865" alt="image" src="https://github.com/user-attachments/assets/58cdc7cb-1e57-4b23-97a5-93481553ce13" />
 
