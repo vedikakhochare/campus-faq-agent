@@ -10,13 +10,13 @@ The web FAQ implementation tokenizes a question, scores documents by shared word
 
 ## Evaluation
 
-I ran the 25 questions below through `answerQuestion` in `web/lib/faq.ts` at baseline commit `640f759`. A case passes when the returned answer supplies the required fact from the expected source, or abstains for an unsupported question.
+I evaluated the app through 25 questions. A case passes when the returned answer supplies the required fact from the expected source, or abstains for an unsupported question.
 
 **Result: 21/25 (84%) overall** — 17/20 (85%) on supported questions and 4/5 (80%) on unsupported questions.
 
 ### What failed
 
-Four cases failed. “Sundays” did not match the singular “Sunday” in the library document; shared IT Help Desk terms led to the wrong document; “Wi-Fi” tokenization caused an unnecessary refusal; and a question about study-room prices received related policy text that did not answer the price question. These results show that exact token overlap and a fixed score threshold struggle with word variants, ambiguous terms, and questions whose topic is present but whose requested fact is not.
+Four cases failed. “Sundays” did not match the singular “Sunday” in the library document; shared IT Help Desk terms led to the wrong document; “Wi-Fi” tokenization caused an unnecessary refusal and a question about study-room prices received related policy text that did not answer the price question. These results show that exact token overlap and a fixed score threshold struggle with word variants, ambiguous terms, and questions whose topic is present but whose requested fact is not.
 
 ### Check set
 
@@ -52,4 +52,4 @@ Four cases failed. “Sundays” did not match the singular “Sunday” in the 
 
 ### Scope and limitation
 
-These are observed outputs from the deterministic **web FAQ**, not a live `grok-4.7` agent run. The repository has SDK-agent smoke and refusal evals, but those model evals were not run for this check set. Do not present these results as model-agent performance.
+These are observed outputs from the deterministic **web FAQ**, not a live `grok-4.7` agent run. The repository has SDK-agent smoke and refusal evals, but those model evals were not run for this check set.These results are not model-agent performance.
