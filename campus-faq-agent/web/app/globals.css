@@ -1,0 +1,279 @@
+:root {
+  --ink: #1b2420;
+  --muted: #5c6b63;
+  --line: #d9d1c3;
+  --paper: #f3eee4;
+  --card: #fffdf8;
+  --green: #0e6b52;
+  --green-deep: #0a3d30;
+  --refuse: #8a3d2f;
+  --refuse-bg: #f8ebe6;
+  --shadow: 0 18px 40px rgba(27, 36, 32, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans), "Source Sans 3", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(14, 107, 82, 0.12), transparent 32rem),
+    var(--paper);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  min-height: 100vh;
+}
+
+.panel,
+.desk {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 22px 20px;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--green-deep);
+  color: #f3eee4;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+}
+
+.panel h1,
+.desk h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.panel h1 {
+  margin: 14px 0 8px;
+  font-size: 2rem;
+}
+
+.lede,
+.note,
+.dept-list,
+.source {
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0 0 18px;
+  line-height: 1.45;
+}
+
+.dept-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.dept-list li {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f7f3eb;
+  color: var(--ink);
+}
+
+.dept-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.note {
+  margin: 18px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.desk {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 68px);
+  overflow: hidden;
+}
+
+.thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  overflow: auto;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bubble {
+  max-width: min(640px, 100%);
+  padding: 14px 16px;
+  border-radius: 16px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: var(--green-deep);
+  color: #f6f3ec;
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+  background: #f7f3eb;
+}
+
+.bubble.refused {
+  background: var(--refuse-bg);
+  color: var(--refuse);
+}
+
+.bubble.pending {
+  color: var(--muted);
+}
+
+.source {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+.empty h2 {
+  margin: 8px 0;
+  font-size: 2.2rem;
+}
+
+.empty p {
+  margin: 0 0 16px;
+  max-width: 46ch;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompts button,
+.composer button {
+  border: 0;
+  cursor: pointer;
+}
+
+.prompts button {
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #efe7d8;
+  color: var(--ink);
+}
+
+.prompts button:hover,
+.composer button:hover {
+  background: #e4d9c4;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+.composer textarea {
+  resize: none;
+  min-height: 52px;
+  max-height: 140px;
+  padding: 14px 14px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.composer textarea:focus {
+  outline: 2px solid rgba(14, 107, 82, 0.35);
+  border-color: var(--green);
+}
+
+.composer button {
+  align-self: end;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--green);
+  color: white;
+}
+
+.composer button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.error {
+  margin: 0 14px 12px;
+  color: var(--refuse);
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .panel {
+    position: static;
+  }
+
+  .desk {
+    min-height: 70vh;
+  }
+
+  .empty h2 {
+    font-size: 1.8rem;
+  }
+}
